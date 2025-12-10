@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>M4 L5: PID for Angles</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <h1>Module 4, Lesson 5: PID Control for Swerve Angles</h1>
+    
+    <p>When controlling the angle of a Swerve module, Java's PID controller needs to know that -180 degrees and +180 degrees are the same point (a continuous loop).</p>
+
+    <h2>Need a Hint?</h2>
+    <div id="pid-hint-box"></div>
+
+    <script>
+        const pidHints = [
+            "Hint 1: Angles are tricky. What PID method tells the controller that the input loops back on itself?",
+            "Hint 2: It's called 'enableContinuousInput'.",
+            "Hint 3: For degrees, the input range should be -180.0 to 180.0."
+        ];
+        // Call the function defined in scripts.js
+        initCokeBot('pid-hint-box', pidHints); 
+    </script>
+    
+    <h2>PID Setup Logic</h2>
+    <p>Place these lines in the correct order to set up continuous angle control.</p>
+    <div id="pid-puzzle-1"></div>
+
+    <script>
+        const pidPuzzleLines = [
+            "m_pidController.setTolerance(2.0);",
+            "m_pidController.enableContinuousInput(-Math.PI, Math.PI);",
+            "m_pidController.setPID(0.5, 0.0, 0.0);",
+        ];
+        const pidPuzzleAnswer = [
+            "m_pidController.setPID(0.5, 0.0, 0.0);",
+            "m_pidController.setTolerance(2.0);",
+            "m_pidController.enableContinuousInput(-Math.PI, Math.PI);",
+        ];
+        initLogicPuzzle('pid-puzzle-1', pidPuzzleLines, pidPuzzleAnswer);
+    </script>
+    
+    <hr>
+    
+    <h2>Ready to Code?</h2>
+    <p>Now, go to the <a href="">**Swerve Module Lab Template**</a>, fork it, and implement the PID controller in Java.</p>
+
+    <script src="../js/scripts.js"></script>
+</body>
+</html>
